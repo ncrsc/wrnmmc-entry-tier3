@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Tier 3</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 32px 16px max(40px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    background: #eef1f5;
+    color: #1c2733;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #d7dee7;
+    border-radius: 14px;
+    padding: 28px 28px 32px;
+    box-shadow: 0 2px 10px rgba(28, 39, 51, 0.06);
+  }
+  h1 {
+    margin: 0 0 24px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #14365e;
+  }
+  .field { margin-bottom: 20px; }
+  label.field-label,
+  legend {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #33465c;
+  }
+  input[type="date"],
+  input[type="text"],
+  input[type="time"],
+  input[type="password"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    font: inherit;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #b9c5d3;
+    border-radius: 8px;
+  }
+  input:focus-visible {
+    outline: 2px solid #1f5fa8;
+    outline-offset: 1px;
+    border-color: #1f5fa8;
+  }
+  .time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+  .hours-box {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 12px;
+    background: #f2f6fb;
+    border: 1px solid #d7dee7;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #14365e;
+    font-variant-numeric: tabular-nums;
+  }
+  fieldset {
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .group { margin-bottom: 16px; }
+  .group:last-child { margin-bottom: 0; }
+  .group-name {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5b6f84;
+  }
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px 8px 11px;
+    border: 1px solid #b9c5d3;
+    border-radius: 999px;
+    background: #ffffff;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice:hover { border-color: #7e97b1; }
+  .choice:has(input:checked) {
+    background: #e3edf8;
+    border-color: #1f5fa8;
+    color: #14365e;
+    font-weight: 600;
+  }
+  .choice:has(input:focus-visible) {
+    outline: 2px solid #1f5fa8;
+    outline-offset: 1px;
+  }
+  .choice input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #1f5fa8;
+    flex: none;
+  }
+  button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+    padding: 12px 20px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1f5fa8;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover:not(:disabled) { background: #1a4f8c; }
+  button[type="submit"]:focus-visible {
+    outline: 2px solid #14365e;
+    outline-offset: 2px;
+  }
+  button[type="submit"]:disabled {
+    background: #8fb0d1;
+    cursor: default;
+  }
+  .message {
+    display: none;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .message.show { display: block; }
+  .message.error {
+    background: #fdf0ef;
+    border: 1px solid #e3a49e;
+    color: #7c211a;
+  }
+  .message.success {
+    background: #ecf6ee;
+    border: 1px solid #9cc7a6;
+    color: #1e4d2a;
+  }
+  .message ul { margin: 0; padding-left: 20px; }
+  .message li + li { margin-top: 3px; }
+  @media (max-width: 560px) {
+    body { padding: 16px 10px max(32px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    main { padding: 22px 18px 26px; border-radius: 12px; }
+    .time-row { grid-template-columns: 1fr 1fr; }
+    .time-row .field:last-child { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tier 3</h1>
+
+  <div id="message" class="message" aria-live="polite"></div>
+
+  <form id="entry-form" novalidate>
+    <div class="field">
+      <label class="field-label" for="date">Today&rsquo;s Date</label>
+      <input type="date" id="date" name="date" required>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="program">Program Name</label>
+      <input type="text" id="program" name="program" autocomplete="off" required>
+    </div>
+
+    <div class="time-row">
+      <div class="field">
+        <label class="field-label" for="start">Start Time</label>
+        <input type="time" id="start" name="start" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="end">End Time</label>
+        <input type="time" id="end" name="end" required>
+      </div>
+      <div class="field">
+        <label class="field-label" for="hours">Event Hours</label>
+        <output class="hours-box" id="hours" for="start end">&mdash;</output>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Locations</legend>
+
+      <div class="group">
+        <p class="group-name">Large Rooms</p>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="location" value="OR">OR</label>
+          <label class="choice"><input type="checkbox" name="location" value="ICU">ICU</label>
+          <label class="choice"><input type="checkbox" name="location" value="MP">MP</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-name">Exam Rooms</p>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="location" value="4B">4B</label>
+          <label class="choice"><input type="checkbox" name="location" value="4C">4C</label>
+          <label class="choice"><input type="checkbox" name="location" value="4D">4D</label>
+          <label class="choice"><input type="checkbox" name="location" value="4E">4E</label>
+          <label class="choice"><input type="checkbox" name="location" value="4F">4F</label>
+          <label class="choice"><input type="checkbox" name="location" value="4G">4G</label>
+          <label class="choice"><input type="checkbox" name="location" value="4H">4H</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-name">3rd Floor</p>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="location" value="3B">3B</label>
+          <label class="choice"><input type="checkbox" name="location" value="3F">3F</label>
+          <label class="choice"><input type="checkbox" name="location" value="3G">3G</label>
+          <label class="choice"><input type="checkbox" name="location" value="3H">3H</label>
+          <label class="choice"><input type="checkbox" name="location" value="Surg Skill">Surg Skill</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-name">Classroom</p>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="location" value="FC">FC</label>
+          <label class="choice"><input type="checkbox" name="location" value="BC">BC</label>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="group-name">Other</p>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="location" value="Back hall / Pyxis">Back hall / Pyxis</label>
+          <label class="choice"><input type="checkbox" name="location" value="Arrowhead South">Arrowhead South</label>
+          <label class="choice"><input type="checkbox" name="location" value="In Situ">In Situ</label>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="field-label" for="token">Access Token</label>
+      <input type="password" id="token" name="token" autocomplete="off" required>
+    </div>
+
+    <button type="submit" id="submit">Submit</button>
+  </form>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var API_URL = "https://api.github.com/repos/ncrsc/wrnmmc-data-tier3/contents/tier3.json";
+  var TOKEN_KEY = "tier3-access-token";
+
+  var form = document.getElementById("entry-form");
+  var dateInput = document.getElementById("date");
+  var programInput = document.getElementById("program");
+  var startInput = document.getElementById("start");
+  var endInput = document.getElementById("end");
+  var hoursOutput = document.getElementById("hours");
+  var tokenInput = document.getElementById("token");
+  var submitButton = document.getElementById("submit");
+  var messageBox = document.getElementById("message");
+
+  function todayLocal() {
+    var now = new Date();
+    var month = String(now.getMonth() + 1).padStart(2, "0");
+    var day = String(now.getDate()).padStart(2, "0");
+    return now.getFullYear() + "-" + month + "-" + day;
+  }
+
+  function minutesOf(value) {
+    if (!value) return null;
+    var parts = value.split(":");
+    if (parts.length !== 2) return null;
+    var hours = Number(parts[0]);
+    var minutes = Number(parts[1]);
+    if (isNaN(hours) || isNaN(minutes)) return null;
+    return hours * 60 + minutes;
+  }
+
+  function eventHours() {
+    var start = minutesOf(startInput.value);
+    var end = minutesOf(endInput.value);
+    if (start === null || end === null || end <= start) return null;
+    return Math.round(((end - start) / 60) * 100) / 100;
+  }
+
+  function updateHours() {
+    var hours = eventHours();
+    hoursOutput.textContent = hours === null ? "\u2014" : String(hours);
+  }
+
+  function selectedLocations() {
+    var boxes = form.querySelectorAll('input[name="location"]:checked');
+    var values = [];
+    for (var i = 0; i < boxes.length; i++) values.push(boxes[i].value);
+    return values;
+  }
+
+  function showErrors(errors) {
+    messageBox.className = "message error show";
+    messageBox.setAttribute("role", "alert");
+    messageBox.textContent = "";
+    if (errors.length === 1) {
+      messageBox.textContent = errors[0];
+      return;
+    }
+    var list = document.createElement("ul");
+    errors.forEach(function (error) {
+      var item = document.createElement("li");
+      item.textContent = error;
+      list.appendChild(item);
+    });
+    messageBox.appendChild(list);
+  }
+
+  function showSuccess(text) {
+    messageBox.className = "message success show";
+    messageBox.setAttribute("role", "status");
+    messageBox.textContent = text;
+  }
+
+  function clearMessage() {
+    messageBox.className = "message";
+    messageBox.removeAttribute("role");
+    messageBox.textContent = "";
+  }
+
+  function loadToken() {
+    try {
+      var saved = window.localStorage.getItem(TOKEN_KEY);
+      if (saved) tokenInput.value = saved;
+    } catch (e) { /* storage unavailable; token can still be typed */ }
+  }
+
+  function saveToken() {
+    try {
+      if (tokenInput.value) {
+        window.localStorage.setItem(TOKEN_KEY, tokenInput.value);
+      } else {
+        window.localStorage.removeItem(TOKEN_KEY);
+      }
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  function makeId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return window.crypto.randomUUID();
+    }
+    return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  function decodeBase64Utf8(base64) {
+    var binary = window.atob(base64.replace(/\s/g, ""));
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function encodeBase64Utf8(text) {
+    var bytes = new TextEncoder().encode(text);
+    var binary = "";
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return window.btoa(binary);
+  }
+
+  function request(method, token, body) {
+    var options = {
+      method: method,
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      }
+    };
+    if (body !== undefined) {
+      options.headers["Content-Type"] = "application/json";
+      options.body = JSON.stringify(body);
+    }
+    return fetch(API_URL, options);
+  }
+
+  function readCurrent(token) {
+    return request("GET", token).then(function (response) {
+      if (response.status === 404) {
+        return { records: [], sha: null };
+      }
+      if (!response.ok) {
+        var error = new Error("read failed");
+        error.status = response.status;
+        throw error;
+      }
+      return response.json().then(function (data) {
+        var text = decodeBase64Utf8(data.content || "");
+        var records = text.trim() === "" ? [] : JSON.parse(text);
+        if (!Array.isArray(records)) throw new Error("unexpected data");
+        return { records: records, sha: data.sha || null };
+      });
+    });
+  }
+
+  function appendRecord(token, record, isRetry) {
+    return readCurrent(token).then(function (current) {
+      var alreadyThere = current.records.some(function (existing) {
+        return existing && existing.id === record.id;
+      });
+      if (alreadyThere) return null;
+
+      var updated = current.records.concat([record]);
+      var body = {
+        message: "Tier 3 entry: " + record.programName + " (" + record.date + ")",
+        content: encodeBase64Utf8(JSON.stringify(updated, null, 2) + "\n")
+      };
+      if (current.sha) body.sha = current.sha;
+
+      return request("PUT", token, body).then(function (response) {
+        if (response.status === 409 && !isRetry) {
+          return appendRecord(token, record, true);
+        }
+        if (!response.ok) {
+          var error = new Error("write failed");
+          error.status = response.status;
+          throw error;
+        }
+        return null;
+      });
+    });
+  }
+
+  function failureMessage(error) {
+    if (error && (error.status === 401 || error.status === 403)) {
+      return "Could not submit. The access token was not accepted. Check the token and try again.";
+    }
+    if (error && error.status === 409) {
+      return "Could not submit because the record changed while saving. Your entries are still here \u2014 please submit again.";
+    }
+    return "Could not submit. Your entries are still here \u2014 check the access token and your connection, then try again.";
+  }
+
+  dateInput.value = todayLocal();
+  loadToken();
+  updateHours();
+
+  startInput.addEventListener("input", updateHours);
+  endInput.addEventListener("input", updateHours);
+  startInput.addEventListener("change", updateHours);
+  endInput.addEventListener("change", updateHours);
+  tokenInput.addEventListener("input", saveToken);
+  tokenInput.addEventListener("change", saveToken);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    clearMessage();
+
+    var errors = [];
+    var firstInvalid = null;
+
+    if (!dateInput.value) {
+      errors.push("Enter today\u2019s date.");
+      firstInvalid = firstInvalid || dateInput;
+    }
+    if (!programInput.value.trim()) {
+      errors.push("Enter the program name.");
+      firstInvalid = firstInvalid || programInput;
+    }
+    var start = minutesOf(startInput.value);
+    var end = minutesOf(endInput.value);
+    if (start === null) {
+      errors.push("Enter the start time.");
+      firstInvalid = firstInvalid || startInput;
+    }
+    if (end === null) {
+      errors.push("Enter the end time.");
+      firstInvalid = firstInvalid || endInput;
+    }
+    if (start !== null && end !== null && end <= start) {
+      errors.push("End time must be after start time.");
+      firstInvalid = firstInvalid || endInput;
+    }
+    var locations = selectedLocations();
+    if (locations.length === 0) {
+      errors.push("Select at least one location.");
+    }
+    if (!tokenInput.value.trim()) {
+      errors.push("Enter the access token.");
+      firstInvalid = firstInvalid || tokenInput;
+    }
+
+    if (errors.length > 0) {
+      showErrors(errors);
+      if (firstInvalid) firstInvalid.focus({ preventScroll: true });
+      messageBox.scrollIntoView({ block: "start" });
+      return;
+    }
+
+    var record = {
+      id: makeId(),
+      submittedAt: new Date().toISOString(),
+      date: dateInput.value,
+      programName: programInput.value.trim(),
+      startTime: startInput.value,
+      endTime: endInput.value,
+      eventHours: eventHours(),
+      locations: locations
+    };
+    var token = tokenInput.value.trim();
+    saveToken();
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting\u2026";
+
+    appendRecord(token, record, false).then(function () {
+      showSuccess(
+        "Submitted: " + record.programName + " \u2014 " + record.date + ", " +
+        record.startTime + "\u2013" + record.endTime +
+        " (" + record.eventHours + (record.eventHours === 1 ? " hour" : " hours") + "), " +
+        record.locations.join(", ") + "."
+      );
+      programInput.value = "";
+      startInput.value = "";
+      endInput.value = "";
+      var boxes = form.querySelectorAll('input[name="location"]:checked');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+      updateHours();
+      messageBox.scrollIntoView({ block: "start" });
+    }).catch(function (error) {
+      showErrors([failureMessage(error)]);
+      messageBox.scrollIntoView({ block: "start" });
+    }).then(function () {
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit";
+    });
+  });
+})();
+</script>
+</body>
+</html>
